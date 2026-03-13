@@ -14,7 +14,8 @@ FetchContent_Declare(SFML
 )
 FetchContent_MakeAvailable(SFML)
 
-set(GAME_SOURCES src/main.cpp src/game.cpp)
+
+file(GLOB GAME_SOURCES src/*.cpp)
 
 add_executable(pjcproj ${GAME_SOURCES})
 

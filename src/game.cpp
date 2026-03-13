@@ -1,10 +1,11 @@
 #include <SFML/Graphics.hpp>
 #include "game.hpp"
+#include "eve.hpp"
 #include <iostream>
 
 void Game::initialize(const std::string& windowTitle, const sf::Vector2u& windowSize) {
 	this->m_gameWindow = sf::RenderWindow(sf::VideoMode(windowSize), windowTitle, sf::Style::Titlebar);
-
+	this->m_eventSystem = Eve();
 }
 
 void Game::run() {
@@ -13,7 +14,7 @@ void Game::run() {
 
 	while (this->m_isRunning) {
 		while (auto event = this->m_gameWindow.pollEvent()) {
-			std::cerr << typeid(event).hash_code() << '\n';
+			this->m_eventSystem.invokeInternalEvent(*event);
 		}
 
 		this->m_gameWindow.display();
@@ -22,4 +23,8 @@ void Game::run() {
 
 void Game::stop() {
 	this->m_isRunning = false;
+}
+
+Eve& Game::getEventSystem() {
+	return this->m_eventSystem;
 }
