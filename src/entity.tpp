@@ -1,3 +1,4 @@
+#include "componentref.hpp"
 #include "concepts.hpp"
 #include "entity.hpp"
 #include "iostream"
@@ -22,20 +23,9 @@ template <ComponentType FType, ComponentType... TComp> void Entity::addComponent
 template <ComponentType FType, ComponentType... TComp>
 void Entity::addComponents(FType component, TComp... components) {
 	this->addComponent<FType>(component);
-	if constexpr (sizeof...(TComp) != 0) {
-		if constexpr (sizeof...(components) != 0) {
-			this->addComponents<TComp...>(components...);
-		} else {
-			this->addComponents<TComp...>();
-		}
+	if constexpr (sizeof...(components) != 0) {
+		this->addComponents<TComp...>(components...);
 	}
-	// else {
-	// 	if constexpr (sizeof...(components) != 0) {
-	// 		this->addComponents(components...);
-	// 	} else {
-	// 		// nothing
-	// 	}
-	// }
 }
 
 template <ComponentType FType> void Entity::addComponent() { addComponent(FType()); }
@@ -48,25 +38,21 @@ template <ComponentType FType> void Entity::addComponent(FType component) {
 		throw std::runtime_error("Cannot add a different entity's component!");
 
 	auto ptr = std::make_shared<FType>(component);
-	this->m_components[typeid(FType).hash_code()] = ptr;
+	this->m_components[FType().type()] = ptr;
 	ptr->m_self = m_self;
 	ptr->initialize();
+
+	std::cout << "Adding componvent of type " << typeid(FType).name() << " aka " << FType().type() << '\n';
 }
 
-template <ComponentType FType> std::optional<std::shared_ptr<FType>> Entity::getComponent() {
-	if (this->hasComponent<FType>())
-		return std::optional<FType>(this->m_components[typeid(FType).hash_code()]);
-	else
-		return std::nullopt;
-}
+template <ComponentType FType> bool Entity::hasComponent() { return this->m_components.contains(FType().type()); }
 
-template <ComponentType FType> std::optional<std::weak_ptr<FType>> Entity::getComponentWeak() {
-	if (auto ptr = this->getComponent<FType>())
-		return std::weak_ptr<FType>(ptr);
-	else
-		return std::nullopt;
+#ifndef __INTELLISENSE__
+template <ComponentType FType> ComponentRef<FType> Entity::getComponent() {
+	if (this->hasComponent<FType>()) {
+		return ComponentRef<FType>(this->m_components[FType().type()]);
+	} else {
+		return ComponentRef<FType>();
+	}
 }
-
-template <ComponentType FType> bool Entity::hasComponent() {
-	return this->m_components.contains(typeid(FType).hash_code());
-}
+#endif

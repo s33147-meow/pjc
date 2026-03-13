@@ -2,6 +2,7 @@
 #pragma once
 
 #include "component.hpp"
+#include "componentref.hpp"
 #include <map>
 #include <memory>
 #include <optional>
@@ -25,8 +26,7 @@ class Entity {
 
 		template <ComponentType FType> bool hasComponent();
 
-		template <ComponentType FType> std::optional<std::shared_ptr<FType>> getComponent();
-		template <ComponentType FType> std::optional<std::weak_ptr<FType>> getComponentWeak();
+		template <ComponentType FType> ComponentRef<FType> getComponent();
 };
 
 #include "entity.tpp"
