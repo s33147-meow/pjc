@@ -33,6 +33,9 @@ class Scene {
 		Scene(std::weak_ptr<Game> game) : m_game(game), m_eventSystem(std::make_shared<Eve>()) {}
 		Game& game();
 
+		std::vector<EntityRef> findEntities(const std::string& name);
+		EntityRef findEntity(const std::string& name);
+
 		virtual ~Scene();
 
 		friend Game;

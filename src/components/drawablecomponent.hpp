@@ -5,9 +5,11 @@
 
 class DrawableComponent : public Component, public Typed<DrawableComponent> {
 	public:
-		DrawableComponent(sf::Color color) : color(color) {}
 		sf::Color color;
+		sf::Vector2i position;
 		int sortOrder = 0;
 
-		virtual void draw(sf::RenderTarget& target);
+		DrawableComponent(sf::Color color = sf::Color::Black) : color(color) {}
+
+		virtual void draw(sf::RenderTarget& target) = 0;
 };
