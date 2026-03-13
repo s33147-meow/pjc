@@ -14,7 +14,7 @@ template <ComponentType FType> ComponentRef<FType> Entity::addComponentInternal(
 		throw std::runtime_error("Cannot add a different entity's component!");
 
 	auto ptr = std::make_shared<FType>(component);
-	m_components[FType().type()] = ptr;
+	m_components[FType::type()] = ptr;
 	ptr->m_self = m_self;
 
 	return ComponentRef<FType>(ptr);
@@ -56,14 +56,14 @@ void Entity::addComponents(FType component, TComp... components) {
 template <ComponentType FType> void Entity::addComponent(FType component) {
 	auto ptr = addComponentInternal<FType>(component);
 	ptr->initialize();
-	std::cout << "Adding componvent of type " << typeid(FType).name() << " aka " << FType().type() << '\n';
+	std::cout << "Adding componvent of type " << typeid(FType).name() << " aka " << FType::type() << '\n';
 }
 
-template <ComponentType FType> bool Entity::hasComponent() { return m_components.contains(FType().type()); }
+template <ComponentType FType> bool Entity::hasComponent() { return m_components.contains(FType::type()); }
 
 template <ComponentType FType> ComponentRef<FType> Entity::getComponent() {
 	if (hasComponent<FType>()) {
-		return ComponentRef<FType>::fromUntyped(m_components[FType().type()]);
+		return ComponentRef<FType>::fromUntyped(m_components[FType::type()]);
 	} else {
 		return ComponentRef<FType>();
 	}
@@ -73,7 +73,7 @@ template <ComponentType FType> void Entity::removeComponent() {
 	if (!hasComponent<FType>()) {
 		throw std::runtime_error("No component error");
 	} else {
-		m_components[FType().type()].reset();
-		m_components.erase(FType().type());
+		m_components[FType::type()].reset();
+		m_components.erase(FType::type());
 	}
 }

@@ -17,8 +17,8 @@ template <typename T>
 concept GenericComponent = std::is_base_of<Component, T>::value;
 
 template <typename T>
-concept ComponentType = std::is_base_of<Component, T>::value && requires(T obj) {
-	{ obj.type() } -> std::convertible_to<TypeHash>;
+concept ComponentType = std::is_base_of<Component, T>::value && requires(T) {
+	{ T::type() } -> std::convertible_to<TypeHash>;
 };
 
 template <typename T>

@@ -7,7 +7,7 @@ void MainGameScene::create() {
 	auto entity = createEntity("Test");
 	entity->addComponent<DrawableComponent>(DrawableComponent(sf::Color::Red));
 
-	getEventSystem().registerHandler<ClickEvent>([&entity](const ClickEvent& event) {
+	getEventSystem().registerHandler<ClickEvent>([entity](const ClickEvent& event) {
 		std::cout << "CLICK \n";
 		entity->getComponent<DrawableComponent>()->color = sf::Color::Blue;
 	});

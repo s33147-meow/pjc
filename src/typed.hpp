@@ -4,5 +4,5 @@
 
 template <typename T> class Typed {
 	public:
-		inline TypeHash type() { return typeid(T).hash_code(); }
+		static inline TypeHash type() { return typeid(T).hash_code(); }
 };
