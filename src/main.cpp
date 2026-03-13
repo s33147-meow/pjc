@@ -7,32 +7,40 @@ class Handler {
 
 	public:
 		int index;
-		void handleClick(const ClickEvent& c) { std::cout << this->index << "\n"; }
+		std::string name;
+
+		Handler(const std::string& name, int index) {
+			this->name = name;
+			this->index = index;
+
+			std::cout << this->name << " is born\n";
+		}
+
+		void handleClick(const ClickEvent& c) {
+			std::cout << this->name << " says " << this->index << "\n";
+		}
+
+		~Handler() {
+			std::cout << this->name << " dies\n";
+			this->index = -1;
+		}
 };
 
 int main(int, char**) {
 	auto game = Game();
 	game.initialize("PJC Game", {800, 600});
-	// auto clickEventHandler = [](ClickEvent c) {
 
-	// };
-	// game.getEventSystem().registerHandler<ClickEvent>(clickEventHandler);
-	// game.getEventSystem().unregisterHandler<ClickEvent>(clickEventHandler);
+	{
+		auto jacek = Handler("Jacek", 0); // jacek born
+		game.getEventSystem().registerHandler<ClickEvent>(&Handler::handleClick, jacek);
 
-	auto ptr = &Handler::handleClick;
+		jacek.index++;
+		game.getEventSystem().emit(ClickEvent());
 
-	auto handlerObject1 = Handler(1);
-	auto handlerObject2 = Handler(2);
+		// jacek dies
+	}
 
-	// auto eventPtr = game.getEventSystem().registerHandler<ClickEvent>([](const ClickEvent& e)
-	// {});
-	//  game.getEventSystem().registerHandler<ClickEvent>(
-	//  	std::bind(&Handler::handleClick, &handlerObject2, std::placeholders::_1)
-	//  );
+	game.getEventSystem().emit(ClickEvent()); // fucking afterlife.
 
-	game.getEventSystem().registerHandler<ClickEvent>(&Handler::handleClick, handlerObject1);
-	// game.getEventSystem().registerHandler<ClickEvent>(&Handler::handleClick, handlerObject2);
-
-	// game.getEventSystem().unregisterHandler<ClickEvent>(eventPtr);
-	game.run();
+	game.getEventSystem().emit(ClickEvent()); // fucking afterlife.
 }

@@ -12,6 +12,26 @@ void Eve::invokeInternalEvent(const sf::Event& event) {
 	}
 }
 
-void Eve::emit(Event event) { event.m_emmited = this->getTick(); }
+void Eve::emit(const Event& event) {
+	TypeHash hash = typeid(event).hash_code();
+	std::cout << "Emitting " << typeid(event).name() << "\n";
+	if (this->m_handlers.contains(hash)) {
+		for (auto handler : this->m_handlers[hash]) {
+			this->m_handlerFunctions[handler](event);
+		}
+	}
+}
 
 long Eve::getTick() { return this->m_tick; }
+
+void Eve::unregisterHandler(const Eve::HandlerPtr& ptr) {
+	for (auto mapEntry : this->m_handlers) {
+		if (mapEntry.second.contains(ptr)) {
+			mapEntry.second.extract(ptr);
+			this->m_handlerFunctions.erase(ptr);
+			return;
+		}
+	}
+	// unsubscribing from non-existant event
+	std::abort();
+}

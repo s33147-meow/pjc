@@ -8,10 +8,12 @@ template <EventType EType, EventFunctionHandler<EType> EHandler>
 Eve::HandlerPtr Eve::registerHandler(EHandler func, void* owner) {
 	auto ptr = Eve::HandlerPtr(owner);
 
-	this->m_handlerFunctions[ptr] = [func](const Event& event) {};
+	this->m_handlerFunctions[ptr] = [func](const Event& event) {
+		static_cast<std::function<void(const EType&)>>(func)(dynamic_cast<const EType&>(event));
+	};
 	this->m_handlers[typeid(EType).hash_code()].insert(ptr);
 
-	std::cout << "Register " << typeid(func).name() << " to handle " << typeid(EType).name()
+	std::cout << "Register #" << typeid(func).hash_code() << " to handle " << typeid(EType).name()
 			  << " \n"
 			  << "\t id = " << ptr.str() << "\n";
 	return ptr;
@@ -19,10 +21,12 @@ Eve::HandlerPtr Eve::registerHandler(EHandler func, void* owner) {
 
 template <EventType EType, typename T, EventMethodHandler<EType, T> EHandler>
 Eve::HandlerPtr Eve::registerHandler(EHandler func, T& obj) {
-	return Eve::registerHandler<EType>(std::bind(func, obj, std::placeholders::_1), &obj);
+	return Eve::registerHandler<EType>(
+		[&obj, func](const EType& event) { (obj.*func)(event); }, &obj
+	);
 }
 
-template <EventType H> void Eve::unregisterHandler(Eve::HandlerPtr handler) {
+template <EventType H> void Eve::unregisterHandler(const Eve::HandlerPtr& handler) {
 	if (!this->m_handlerFunctions.contains(handler)) {
 		std::abort();
 	}

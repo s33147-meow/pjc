@@ -33,17 +33,18 @@ class Eve {
 		};
 
 		void invokeInternalEvent(const sf::Event& event);
-		void emit(Event event);
+		void emit(const Event& event);
 		long getTick();
 
-		// typename E = std::function<void(const H&)>
 		template <EventType EType, EventFunctionHandler<EType> EHandler>
 		Eve::HandlerPtr registerHandler(EHandler func, void* owner = nullptr);
 
 		template <EventType EType, typename T, EventMethodHandler<EType, T> EHandler>
 		Eve::HandlerPtr registerHandler(EHandler func, T& obj);
 
-		template <EventType H> void unregisterHandler(Eve::HandlerPtr handler);
+		template <EventType H> void unregisterHandler(const Eve::HandlerPtr& handler);
+
+		void unregisterHandler(const Eve::HandlerPtr& handler);
 
 	private:
 		long m_tick;
