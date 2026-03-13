@@ -15,7 +15,8 @@ class Component {
 
 		virtual void initialize();
 		virtual void start();
-		virtual void frame();
+		virtual void frame(float deltaTime);
+		virtual void destroy();
 
 	public:
 		Entity& entity();

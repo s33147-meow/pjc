@@ -36,15 +36,18 @@ void Game::run() {
 		throw std::runtime_error("Attempted to run the game twice.");
 	m_isRunning = true;
 
+	auto clock = sf::Clock();
+
 	while (m_isRunning) {
 		while (auto event = m_gameWindow.pollEvent()) {
 			m_eventSystem.invokeInternalEvent(*event);
 		}
+		float dt = clock.restart().asSeconds();
 
-		m_currentScene->frame();
+		m_currentScene->frame(dt);
 		m_currentScene->draw(m_gameWindow);
 		m_gameWindow.display();
-		m_eventSystem.nextTick();
+		m_eventSystem.nextTick(dt);
 	}
 }
 

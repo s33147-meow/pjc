@@ -10,6 +10,18 @@ EntityRef Scene::createEntity(const std::string& name) {
 	return EntityRef(entie);
 }
 
+void Scene::destroyEntity(EntityRef entity) {
+	if (!entity)
+		throw std::runtime_error("Cannot delete a dead entity!");
+	auto it = std::ranges::find_if(m_entities, [&entity](std::shared_ptr<Entity>& a) -> bool {
+		return a.get() == entity.__entity.value().lock().get();
+	});
+	if (it == m_entities.cend())
+		throw std::runtime_error("Okay what the fuck");
+	(*it)->destroy();
+	m_entities.erase(it);
+}
+
 void Scene::draw(sf::RenderTarget& target) {
 	target.clear(sf::Color::Black);
 
@@ -53,9 +65,19 @@ EntityRef Scene::findEntity(const std::string& name) {
 	return entities[0];
 }
 
-void Scene::frame() {
+EntityRef Scene::findEntity(const Entity& entity) {
+	auto it = std::ranges::find_if(m_entities, [addr = &entity](std::shared_ptr<Entity> ptr) -> bool {
+		return ptr.get() == addr;
+	});
+	if (it == m_entities.cend()) {
+		return EntityRef();
+	}
+	return EntityRef(*it);
+}
+
+void Scene::frame(float deltaTime) {
 	for (auto& entie : m_entities) {
-		entie->frame();
+		entie->frame(deltaTime);
 	}
 }
 

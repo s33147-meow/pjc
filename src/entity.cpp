@@ -17,8 +17,15 @@ std::shared_ptr<Entity> Entity::create(const std::string& name, std::weak_ptr<Sc
 	return var;
 }
 
-void Entity::frame() {
+EntityRef Entity::ref() { return scene().findEntity(*m_self.lock()); }
+
+void Entity::frame(float deltaTime) {
 	for (auto& component : m_components) {
-		component.second->frame();
+		component.second->frame(deltaTime);
+	}
+}
+void Entity::destroy() {
+	for (auto& component : m_components) {
+		component.second->destroy();
 	}
 }

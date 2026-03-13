@@ -27,7 +27,8 @@ void Eve::emit(const Event& event) const {
 	// std::cout << "Emitting " << typeid(event).name() << "\n";
 	event.m_emmited = m_tick;
 	if (m_handlers.contains(hash)) {
-		for (auto handler : m_handlers[hash]) {
+		auto handlers = m_handlers[hash]; // copy to prevent issues with unregistering
+		for (auto handler : handlers) {
 			m_handlerFunctions[handler](event);
 		}
 	}
@@ -62,9 +63,10 @@ void Eve::unregisterSubsystem(std::shared_ptr<Eve> other) {
 	}
 }
 
-void Eve::nextTick() {
+void Eve::nextTick(float delta) {
 	m_tick++;
-	emit(TickEvent());
+	m_time += delta;
+	emit(TickEvent(delta));
 }
 
 void Eve::unregisterHandler(const Eve::HandlerPtr& ptr) {

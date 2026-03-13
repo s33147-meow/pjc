@@ -1,25 +1,34 @@
 #include "maingame.hpp"
 #include "../components/drawablecomponent.hpp"
 #include "../components/textdrawablecomponent.hpp"
+#include "../components/transformcomponent.hpp"
 #include "../entityref.hpp"
 #include "../events/click.hpp"
 #include "../events/tick.hpp"
 #include "../game.hpp"
+#include "flyingtransformcomponent.hpp"
 #include "menu.hpp"
 #include "wordcomponent.hpp"
 #include "worddoneevent.hpp"
 
 void MainGameScene::create() {
 	eve().registerHandler<WordDoneEvent>(
-		[self = this->m_self](const WordDoneEvent& event) {
-			std::cout << "DONE \n";
-			self.lock().get()->createEntity(
-				"Test", TextDrawableComponent("", sf::Color::Red), WordComponent("testowe")
-			);
-		},
-		m_self
-	);
+		[this](const WordDoneEvent& event) { this->makeWord(); }, m_self
+	); // m_self has the same lifetime, which is what we care about
 
-	auto entity = createEntity("Test", TextDrawableComponent("", sf::Color::Red), WordComponent("slowo"));
+	makeWord(); // begin!
 }
+
+int wordind = 0;
+
+void MainGameScene::makeWord() {
+	auto wordset = game().assman().getText("wordset");
+	int ran = wordind++;
+	auto word = wordset->at(ran);
+	createEntity(
+		"word", TextDrawableComponent("", sf::Color::Red), WordComponent(word),
+		FlyingTransformComponent(rand() % 600, rand() % 400, 10)
+	);
+}
+
 void MainGameScene::destroy() {}

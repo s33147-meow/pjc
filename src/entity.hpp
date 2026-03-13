@@ -3,6 +3,7 @@
 #include "component.hpp"
 #include "componentref.hpp"
 #include "concepts.hpp"
+#include <iostream>
 #include <map>
 #include <memory>
 #include <optional>
@@ -11,6 +12,7 @@
 
 class Game;
 class Scene;
+class EntityRef;
 
 class Entity {
 
@@ -31,7 +33,8 @@ class Entity {
 		void addComponentsInternal(std::vector<ComponentRef<Component>>& list, FType component, TComp... components);
 
 		void start();
-		void frame();
+		void frame(float deltaTime);
+		void destroy();
 
 	public:
 		std::shared_ptr<Entity> static create(const std::string& name, std::weak_ptr<Scene> scene);
@@ -41,6 +44,9 @@ class Entity {
 		Game& game();
 		/// @brief Ephemeral reference to the current scene
 		Scene& scene();
+
+		/// @brief Reference to this entity
+		EntityRef ref();
 
 		/// @brief Add several components to the entity and initialize them
 		template <ComponentType FType, ComponentType... TComp> void addComponents(FType component, TComp... components);

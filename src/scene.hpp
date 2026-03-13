@@ -22,19 +22,21 @@ class Scene {
 
 		virtual void create() = 0;
 		virtual void destroy() = 0;
-		virtual void frame();
+		virtual void frame(float deltaTime);
 		virtual void draw(sf::RenderTarget& target);
 
 	public:
 		EntityRef createEntity(const std::string& name);
 		template <ComponentType FType, ComponentType... TComp>
 		EntityRef createEntity(const std::string& name, FType component, TComp... components);
+		void destroyEntity(EntityRef entity);
 		inline const Eve& eve() const { return *m_eventSystem; }
 		Scene(std::weak_ptr<Game> game) : m_game(game), m_eventSystem(std::make_shared<Eve>()) {}
 		Game& game();
 
 		std::vector<EntityRef> findEntities(const std::string& name);
 		EntityRef findEntity(const std::string& name);
+		EntityRef findEntity(const Entity& entity);
 
 		virtual ~Scene();
 

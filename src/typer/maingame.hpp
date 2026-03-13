@@ -14,4 +14,5 @@ class MainGameScene : public Scene {
 
 	private:
 		int colorbit;
+		void makeWord();
 };

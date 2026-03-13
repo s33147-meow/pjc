@@ -56,4 +56,7 @@ template <EventType H> void Eve::unregisterHandler(const Eve::HandlerPtr& handle
 
 	this->m_handlers[typeid(H).hash_code()].extract(handler);
 	this->m_handlerFunctions.erase(handler);
+
+	std::cout << "Unregister from handle " << typeid(H).name() << " \n"
+			  << "\t id = " << handler.str() << "\n";
 }
