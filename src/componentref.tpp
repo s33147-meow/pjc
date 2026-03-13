@@ -1,8 +1,8 @@
 #include "componentref.hpp"
 
 template <GenericComponent CType> ComponentRef<CType>::operator bool() const {
-	if (this->__component.has_value()) {
-		if ((this->__component.value()).expired())
+	if (__component.has_value()) {
+		if ((__component.value()).expired())
 			return false;
 		else
 			return true;
@@ -12,8 +12,8 @@ template <GenericComponent CType> ComponentRef<CType>::operator bool() const {
 }
 
 template <GenericComponent CType> CType* ComponentRef<CType>::operator->() const {
-	if (!this->operator bool()) {
+	if (!operator bool()) {
 		throw std::runtime_error("Attempted to access a non-existant component");
 	}
-	return (this->__component.value()).lock().get();
+	return (__component.value()).lock().get();
 }

@@ -18,6 +18,6 @@ class Scene {
 
 	protected:
 		inline bool isActive() const { return m_isActive; }
-		inline const Eve& getEventSystem() const { return this->m_eventSystem; }
+		inline const Eve& getEventSystem() const { return m_eventSystem; }
 		virtual void create() = 0;
 };

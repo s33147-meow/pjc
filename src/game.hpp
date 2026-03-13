@@ -30,7 +30,7 @@ class Game {
 		void run();
 		void stop();
 
-		inline const Eve& getEventSystem() const { return this->m_eventSystem; }
+		inline const Eve& getEventSystem() const { return m_eventSystem; }
 };
 
 #include "game.tpp"

@@ -19,6 +19,7 @@ Eve::HandlerPtr Eve::registerHandler(EHandler func, const std::weak_ptr<void>& o
 	return ptr;
 }
 
+// TODO: YAGNI
 template <EventType EType, typename T, EventMethodHandler<EType, T> EHandler>
 Eve::HandlerPtr Eve::registerHandler(EHandler func, const std::shared_ptr<T>& obj) const {
 	auto weakObj = std::weak_ptr(obj);
@@ -33,6 +34,7 @@ Eve::HandlerPtr Eve::registerHandler(EHandler func, const std::shared_ptr<T>& ob
 	);
 }
 
+// TODO: YAGNI
 template <EventType EType, typename T, EventMethodHandler<EType, T> EHandler>
 Eve::HandlerPtr Eve::registerHandler(EHandler func, const std::weak_ptr<T>& obj) const {
 	auto weakObj = obj;

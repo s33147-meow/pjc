@@ -36,7 +36,7 @@ class Eve {
 
 		void invokeInternalEvent(const sf::Event& event);
 		void emit(const Event& event) const;
-		inline long tick() const { return this->m_tick; };
+		inline long tick() const { return m_tick; };
 
 		template <EventType EType, EventFunctionHandler<EType> EHandler>
 		Eve::HandlerPtr registerHandler(EHandler func, const std::weak_ptr<void>& obj = std::weak_ptr<void>()) const;

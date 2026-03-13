@@ -4,13 +4,13 @@
 #include <SFML/Graphics.hpp>
 #include <iostream>
 
-void Game::registerDefaultHandlers() { this->m_eventSystem.registerSubsystem(this->m_internalEventSystem); }
+void Game::registerDefaultHandlers() { m_eventSystem.registerSubsystem(m_internalEventSystem); }
 
-void Game::unregisterDefaultHandlers() { this->m_eventSystem.unregisterSubsystem(this->m_internalEventSystem); }
+void Game::unregisterDefaultHandlers() { m_eventSystem.unregisterSubsystem(m_internalEventSystem); }
 
 void Game::defaultCloseHandler(const CloseEvent& event) {
 	std::cout << "CLOSE \n";
-	this->stop();
+	stop();
 }
 
 std::shared_ptr<Game> Game::create() {
@@ -20,28 +20,28 @@ std::shared_ptr<Game> Game::create() {
 }
 
 void Game::initialize(const std::string& windowTitle, const sf::Vector2u& windowSize) {
-	this->m_gameWindow = sf::RenderWindow(sf::VideoMode(windowSize), windowTitle, sf::Style::Titlebar);
-	this->m_eventSystem = Eve();
-	this->m_internalEventSystem = std::make_shared<Eve>();
+	m_gameWindow = sf::RenderWindow(sf::VideoMode(windowSize), windowTitle, sf::Style::Titlebar);
+	m_eventSystem = Eve();
+	m_internalEventSystem = std::make_shared<Eve>();
 
-	this->m_internalEventSystem->registerHandler<CloseEvent>(&Game::defaultCloseHandler, this->m_self);
-	this->registerDefaultHandlers();
+	m_internalEventSystem->registerHandler<CloseEvent>(&Game::defaultCloseHandler, m_self);
+	registerDefaultHandlers();
 }
 
 void Game::run() {
-	if (this->m_isRunning)
+	if (m_isRunning)
 		throw std::runtime_error("Attempted to run the game twice.");
-	this->m_isRunning = true;
+	m_isRunning = true;
 
-	while (this->m_isRunning) {
-		while (auto event = this->m_gameWindow.pollEvent()) {
-			this->m_eventSystem.invokeInternalEvent(*event);
+	while (m_isRunning) {
+		while (auto event = m_gameWindow.pollEvent()) {
+			m_eventSystem.invokeInternalEvent(*event);
 		}
 
-		this->m_gameWindow.display();
+		m_gameWindow.display();
 
-		this->m_eventSystem.nextTick();
+		m_eventSystem.nextTick();
 	}
 }
 
-void Game::stop() { this->m_isRunning = false; }
+void Game::stop() { m_isRunning = false; }
