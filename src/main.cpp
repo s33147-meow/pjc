@@ -1,121 +1,68 @@
-#include <SFML/Graphics.hpp>
-#define GL_GLEXT_PROTOTYPES 1
-#define GL3_PROTOTYPES 1
-#include <SFML/OpenGL.hpp>
-#include <iostream>
 #include <filesystem>
+#include <SFML/Graphics.hpp>
 
 
-namespace fs = std::filesystem;
+class Test : public sf::Drawable {
+public:
+	Test(int width, int height, sf::Texture texture) {
+		this->m_width = width;
+		this->m_height = height;
+		this->m_texture = texture;
 
-int main(int, char**) {
-	sf::RenderWindow window = sf::RenderWindow(sf::VideoMode({ 512,512 }), "My Window", sf::Style::Titlebar);
+		this->m_vertices = sf::VertexArray(sf::PrimitiveType::Triangles, 6 * width * height);
 
-	auto rectShape = sf::RectangleShape({ 512,512 });
-	rectShape.setFillColor(sf::Color::Green);
-	rectShape.setTextureRect(sf::IntRect({ 0,0 }, { 1,1 }));
-
-	window.setActive(true);
-	unsigned int texture;
-	glGenTextures(1, &texture);
-	glBindTexture(GL_TEXTURE_2D, texture);
-	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_REPEAT);
-	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_REPEAT);
-	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR_MIPMAP_LINEAR);
-	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
-
-	unsigned char data[] = {
-		0,0,0,0, //
-		0,1,0,0, //
-		0,0,1,1, //
-		0,0,0,1 //
-	};
-	glTexImage2D(GL_TEXTURE_2D, 0, GL_R, 4, 4, 0, GL_R, GL_UNSIGNED_BYTE, data);
-
-	float verts[] = {
-		-0.5f, -0.5f, 0.0f,
-		0.5f, -0.5f, 0.0f,
-		0.0f,  0.5f, 0.0f
-	};
-
-	unsigned int triangle;
-	glGenBuffers(1, &triangle);
-	glBindBuffer(GL_ARRAY_BUFFER, triangle);
-	glBufferData(triangle, sizeof(verts), verts, GL_STATIC_DRAW);
-
-	const char* vertexShaderSource = "#version 330 core\n"
-		"layout (location = 0) in vec3 aPos;\n"
-		"void main()\n"
-		"{\n"
-		"   gl_Position = vec4(aPos.x, aPos.y, aPos.z, 1.0);\n"
-		"}\0";
-
-	const char* fragmentShaderSource = "#version 330 core\n"
-		"uniform vec4 color;\n"
-		"out vec4 FragColor; \n"
-		"void main() {\n"
-		"    FragColor = color; \n"
-		"}";
-
-
-	int  success;
-	char infoLog[512];
-
-	unsigned int vertexShader;
-	vertexShader = glCreateShader(GL_VERTEX_SHADER);
-	glShaderSource(vertexShader, 1, &vertexShaderSource, NULL);
-	glCompileShader(vertexShader);
-	glGetShaderiv(vertexShader, GL_COMPILE_STATUS, &success);
-
-	if (!success)
-	{
-		glGetShaderInfoLog(vertexShader, 512, NULL, infoLog);
-		std::cout << "ERROR::SHADER::VERTEX::COMPILATION_FAILED\n" << infoLog << std::endl;
-	}
-
-	unsigned int fragmentShader;
-	fragmentShader = glCreateShader(GL_FRAGMENT_SHADER);
-	glShaderSource(fragmentShader, 1, &fragmentShaderSource, NULL);
-	glCompileShader(fragmentShader);
-	glGetShaderiv(fragmentShader, GL_COMPILE_STATUS, &success);
-	if (!success)
-	{
-		glGetShaderInfoLog(vertexShader, 512, NULL, infoLog);
-		std::cout << "ERROR::SHADER::FRAGMENT::COMPILATION_FAILED\n" << infoLog << std::endl;
-	}
-
-	unsigned int shaderProgram = glCreateProgram();
-	glAttachShader(shaderProgram, vertexShader);
-	glAttachShader(shaderProgram, fragmentShader);
-	glLinkProgram(shaderProgram);
-
-	glDeleteShader(vertexShader);
-	glDeleteShader(fragmentShader);
-
-	float r = 0;
-
-	sf::Clock deltaClock;
-	while (window.isOpen()) {
-		sf::Time dt = deltaClock.restart();
-		while (const std::optional event = window.pollEvent()) {
-			if (event->is<sf::Event::Closed>())	window.close();
-			if (event->is<sf::Event::MouseMoved>()) {
-				r += dt.asSeconds();
+		for (int i = 0; i < width; i++) {
+			for (int j = 0; j < height; j++) {
+				int id = getTileIndex(i, j) * 6;
+				m_vertices[id + 0].position = { 64 * i,64 * j };
+				m_vertices[id + 1].position = { 64 * i, j * 64 + 64 };
+				m_vertices[id + 2].position = { 64 * i + 64, 64 * j + 64 };
+				m_vertices[id + 3].position = { 64 * i + 64 ,64 * j + 64 };
+				m_vertices[id + 4].position = { 64 * i + 64, 64 * j };
+				m_vertices[id + 5].position = { 64 * i,64 * j };
 			}
 		}
-
-		glBindBuffer(GL_ARRAY_BUFFER, triangle);
-		glBufferData(GL_ARRAY_BUFFER, sizeof(verts), verts, GL_STATIC_DRAW);
-		glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 3 * sizeof(float), (void*)0);
-		glEnableVertexAttribArray(0);
-		glUseProgram(shaderProgram);
-
-		glUniform4f(0, 0.45f, r, 0.8f, 1);
-		if (r > 1)r = 0;
-		glBindVertexArray(triangle);
-		glDrawArrays(GL_TRIANGLES, 0, 3);
-
-		window.display();
 	}
 
+	void setTile(int x, int y, int t) {
+		int id = this->getTileIndex(x, y) * 6;
+		m_vertices[id + 0].texCoords = { 0,0 };
+		m_vertices[id + 1].texCoords = { 0,16 };
+		m_vertices[id + 2].texCoords = { 16,16 };
+		m_vertices[id + 3].texCoords = { 16,16 };
+		m_vertices[id + 4].texCoords = { 16,0 };
+		m_vertices[id + 5].texCoords = { 0,0 };
+	}
+private:
+	sf::VertexArray m_vertices;
+	sf::Texture m_texture;
+	int m_width;
+	int m_height;
+
+	inline int getTileIndex(int x, int y) const {
+		return (x * m_height + y);
+	}
+
+	void draw(sf::RenderTarget& target, sf::RenderStates states) const override {
+		states.texture = &m_texture;
+		target.draw(m_vertices, states);
+	}
+};
+
+
+int main(int, char**) {
+	auto window = sf::RenderWindow(sf::VideoMode({ 800,600 }), "gaem", sf::Style::Titlebar);
+
+	auto testEntity = Test(4, 4, sf::Texture(std::filesystem::path("/home/bajtix/Projects/pjc-proj/res/test-tilemap.png")));
+
+	while (window.isOpen()) {
+		while (auto event = window.pollEvent()) {
+			if (event->is<sf::Event::Closed>()) window.close();
+			if (event->is<sf::Event::MouseButtonPressed>()) testEntity.setTile(1, 1, 1);
+		}
+
+		window.clear();
+		window.draw(testEntity);
+		window.display();
+	}
 }
