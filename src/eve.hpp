@@ -2,6 +2,7 @@
 #include "event.hpp"
 #include "event_type.hpp"
 #include <SFML/Window/Event.hpp>
+#include <format>
 #include <functional>
 #include <iostream>
 #include <map>
@@ -10,23 +11,44 @@
 class Eve {
 
 	public:
-		struct EventPtr {
+		struct HandlerPtr {
 				void* owner;
 				uint16_t index;
+
+				inline std::string str() { return std::format("{}:{}", owner, index); }
+				inline bool operator<(const HandlerPtr& a) const {
+					return (size_t)owner - index > (size_t)a.owner - a.index;
+				}
+				inline bool operator==(const HandlerPtr& a) const {
+					return owner == a.owner && index == a.index;
+				}
+
+			private:
+				inline HandlerPtr(void* o) {
+					owner = o;
+					index = m_total++;
+				}
+				static uint16_t m_total;
+				friend Eve;
 		};
 
 		void invokeInternalEvent(const sf::Event& event);
 		void emit(Event event);
 		long getTick();
 
-		template <EventType H, typename E = std::function<void(const H&)>>
-		size_t registerHandler(E func);
-		template <EventType H> void unregisterHandler(size_t handler);
+		// typename E = std::function<void(const H&)>
+		template <EventType EType, EventFunctionHandler<EType> EHandler>
+		Eve::HandlerPtr registerHandler(EHandler func, void* owner = nullptr);
+
+		template <EventType EType, typename T, EventMethodHandler<EType, T> EHandler>
+		Eve::HandlerPtr registerHandler(EHandler func, T& obj);
+
+		template <EventType H> void unregisterHandler(Eve::HandlerPtr handler);
 
 	private:
 		long m_tick;
-		std::map<size_t, std::function<void(const Event&)>> m_handlerFunctions;
-		std::map<size_t, std::set<size_t>> m_handlers;
+		std::map<HandlerPtr, std::function<void(const Event&)>> m_handlerFunctions;
+		std::map<TypeHash, std::set<HandlerPtr>> m_handlers;
 };
 
 #include "eve.tpp"

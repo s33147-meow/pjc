@@ -4,6 +4,8 @@
 #include <functional>
 #include <iostream>
 
+uint16_t Eve::HandlerPtr::m_total = 0;
+
 void Eve::invokeInternalEvent(const sf::Event& event) {
 	if (event.is<sf::Event::Closed>()) {
 		this->emit(CloseEvent());

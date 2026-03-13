@@ -19,19 +19,20 @@ int main(int, char**) {
 	// game.getEventSystem().registerHandler<ClickEvent>(clickEventHandler);
 	// game.getEventSystem().unregisterHandler<ClickEvent>(clickEventHandler);
 
+	auto ptr = &Handler::handleClick;
+
 	auto handlerObject1 = Handler(1);
 	auto handlerObject2 = Handler(2);
-	auto eventPtr = game.getEventSystem().registerHandler<ClickEvent>(
-		static_cast<std::function<void(const ClickEvent&)>>(
-			std::bind(&Handler::handleClick, &handlerObject1, std::placeholders::_1)
-		)
-	);
-	game.getEventSystem().registerHandler<ClickEvent>(
-		static_cast<std::function<void(const ClickEvent&)>>(
-			std::bind(&Handler::handleClick, &handlerObject2, std::placeholders::_1)
-		)
-	);
 
-	game.getEventSystem().unregisterHandler<ClickEvent>(eventPtr);
+	// auto eventPtr = game.getEventSystem().registerHandler<ClickEvent>([](const ClickEvent& e)
+	// {});
+	//  game.getEventSystem().registerHandler<ClickEvent>(
+	//  	std::bind(&Handler::handleClick, &handlerObject2, std::placeholders::_1)
+	//  );
+
+	game.getEventSystem().registerHandler<ClickEvent>(&Handler::handleClick, handlerObject1);
+	// game.getEventSystem().registerHandler<ClickEvent>(&Handler::handleClick, handlerObject2);
+
+	// game.getEventSystem().unregisterHandler<ClickEvent>(eventPtr);
 	game.run();
 }
