@@ -23,5 +23,3 @@ void Game::run() {
 }
 
 void Game::stop() { this->m_isRunning = false; }
-
-const Eve& Game::getEventSystem() const { return this->m_eventSystem; }

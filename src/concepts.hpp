@@ -6,8 +6,12 @@
 
 class Event;
 class Component;
+class Scene;
 
 typedef size_t TypeHash;
+
+template <typename T>
+concept SceneType = std::is_base_of<Scene, T>::value;
 
 template <typename T>
 concept GenericComponent = std::is_base_of<Component, T>::value;

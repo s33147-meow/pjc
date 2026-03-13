@@ -9,6 +9,8 @@
 #include <typeinfo>
 #include <vector>
 
+class Scene;
+
 class Entity {
 
 	private:
@@ -17,6 +19,7 @@ class Entity {
 			m_components; // note: the shared_ptrs here serve basically as unique pointers with a tracked lifetime, that
 						  // is, they can be referenced by weak pointers
 		std::weak_ptr<Entity> m_self;
+		std::weak_ptr<Scene> m_scene;
 
 		template <ComponentType FType> ComponentRef<FType> addComponentInternal(FType component);
 		template <ComponentType FType, ComponentType... TComp>

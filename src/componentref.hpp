@@ -9,10 +9,9 @@ template <GenericComponent CType> class ComponentRef {
 	public:
 		std::optional<std::weak_ptr<CType>> __component; // needs to be public for generic casts
 
-		ComponentRef() { this->__component = std::nullopt; }
-		ComponentRef(const std::shared_ptr<CType>& component) {
-			this->__component = std::optional<std::weak_ptr<CType>>(std::weak_ptr<CType>(component));
-		}
+		ComponentRef() : __component(std::nullopt) {}
+		ComponentRef(const std::shared_ptr<CType>& component)
+			: __component(std::optional<std::weak_ptr<CType>>(std::weak_ptr<CType>(component))) {}
 
 		/// @brief Create a CType reference from a Component shared_ptr
 		static ComponentRef<CType> fromUntypedPtr(const std::shared_ptr<Component>& component) {

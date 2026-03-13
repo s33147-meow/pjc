@@ -4,6 +4,8 @@
 
 #include "eve.hpp"
 
+class Scene;
+
 class Game {
 	private:
 		sf::RenderWindow m_gameWindow;
@@ -11,9 +13,13 @@ class Game {
 		Eve m_eventSystem;
 
 	public:
+		template <SceneType T> void loadScene();
+
 		void initialize(const std::string& windowTitle, const sf::Vector2u& windowSize);
 		void run();
 		void stop();
 
-		const Eve& getEventSystem() const;
+		inline const Eve& getEventSystem() const { return this->m_eventSystem; }
 };
+
+#include "game.tpp"
