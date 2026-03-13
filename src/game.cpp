@@ -8,7 +8,10 @@ void Game::registerDefaultHandlers() { this->m_eventSystem.registerSubsystem(thi
 
 void Game::unregisterDefaultHandlers() { this->m_eventSystem.unregisterSubsystem(this->m_internalEventSystem); }
 
-void Game::defaultCloseHandler(const CloseEvent& event) { std::cout << " CLOSE CLOSE"; }
+void Game::defaultCloseHandler(const CloseEvent& event) {
+	std::cout << "CLOSE \n";
+	this->stop();
+}
 
 std::shared_ptr<Game> Game::create() {
 	auto game = std::make_shared<Game>();
