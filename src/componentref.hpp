@@ -29,7 +29,7 @@ template <GenericComponent CType> class ComponentRef {
 		/// @brief Create a Component reference from a CType shared_ptr
 		static ComponentRef<Component> makeUntypedFromPtr(const std::shared_ptr<CType>& component) {
 			auto ptr = std::dynamic_pointer_cast<Component>(component);
-			return ComponentRef<Component>();
+			return ComponentRef<Component>(ptr);
 		}
 
 		/// @brief Create a Component reference from a CType reference
