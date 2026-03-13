@@ -17,7 +17,8 @@ class Entity {
 
 	public:
 		inline std::string name() { return m_name; }
-		template <ComponentType... TComp> static void create(const std::string& name);
+		std::shared_ptr<Entity> static create(const std::string& name);
+		// template <ComponentType... TComp> static std::shared_ptr<Entity> create(const std::string& name);
 
 		template <ComponentType FType, ComponentType... TComp> void addComponents();
 		template <ComponentType FType, ComponentType... TComp> void addComponents(FType component, TComp... components);
@@ -27,6 +28,8 @@ class Entity {
 		template <ComponentType FType> bool hasComponent();
 
 		template <ComponentType FType> ComponentRef<FType> getComponent();
+
+		template <ComponentType FType> void removeComponent();
 };
 
 #include "entity.tpp"

@@ -4,10 +4,12 @@
 #include "iostream"
 #include <typeinfo>
 
-template <ComponentType... TComp> void Entity::create(const std::string& name) {
-	auto var = std::shared_ptr<Entity>();
-	var->addComponents<TComp...>();
-}
+// template <ComponentType... TComp> std::shared_ptr<Entity> Entity::create(const std::string& name) {
+// 	auto var = std::shared_ptr<Entity>();
+// 	var->addComponents<TComp...>();
+// 	var->m_self = var;
+// 	return var;
+// }
 
 template <ComponentType FType, ComponentType... TComp> void Entity::addComponents() {
 	this->addComponent<FType>();
@@ -52,5 +54,14 @@ template <ComponentType FType> ComponentRef<FType> Entity::getComponent() {
 		return ComponentRef<FType>(this->m_components[FType().type()]);
 	} else {
 		return ComponentRef<FType>();
+	}
+}
+
+template <ComponentType FType> void Entity::removeComponent() {
+	if (!this->hasComponent<FType>()) {
+		throw std::runtime_error("No component error");
+	} else {
+		this->m_components[FType().type()].reset();
+		this->m_components.erase(FType().type());
 	}
 }

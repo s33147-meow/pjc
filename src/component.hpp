@@ -1,9 +1,9 @@
 #pragma once
 
-#include "componenttype.hpp"
 #include "concepts.hpp"
 #include "entity.hpp"
 #include "memory"
+#include "typed.hpp"
 
 class Entity;
 
@@ -17,7 +17,7 @@ class Component {
 		virtual void frame();
 
 	public:
-		inline std::shared_ptr<Entity> entity() { return m_self.lock(); }
+		inline Entity* entity() { return m_self.lock().get(); }
 		virtual ~Component();
 		friend Entity;
 };

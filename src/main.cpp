@@ -1,3 +1,4 @@
+#include "components/testcomponent.hpp"
 #include "components/transformcomponent.hpp"
 #include "entity.hpp"
 #include "events/click.hpp"
@@ -48,9 +49,15 @@ int main(int, char**) {
 
 	game.getEventSystem().emit(ClickEvent());
 
-	auto entie = Entity();
-	entie.addComponents(TransformComponent());
-	if (auto transform = entie.getComponent<TransformComponent>()) {
-		transform->x;
-	}
+	auto entie = Entity::create("Testable");
+	entie->addComponent<TestComponent>();
+	auto myc = entie->getComponent<TestComponent>();
+	myc->changePosition(0, 0);
+	entie->addComponents(TransformComponent());
+	myc->start();
+	myc->changePosition(3, 4);
+
+	entie.reset();
+	myc->changePosition(3, 4);
+	// entie->removeComponent<TransformComponent>();
 }
