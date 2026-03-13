@@ -11,15 +11,13 @@ class EntityRef;
 
 class Scene {
 	private:
+		bool m_isActive;
 		std::vector<std::shared_ptr<Entity>> m_entities;
 		std::shared_ptr<Eve> m_eventSystem;
-
-		bool m_isActive;
-
 		std::weak_ptr<Game> m_game;
-		std::weak_ptr<Scene> m_self;
 
 	protected:
+		std::weak_ptr<Scene> m_self;
 		inline bool isActive() const { return m_isActive; }
 		inline const Eve& getEventSystem() const { return *m_eventSystem; }
 
