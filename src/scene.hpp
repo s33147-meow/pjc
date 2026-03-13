@@ -12,9 +12,9 @@ class Scene {
 		std::vector<std::shared_ptr<Entity>> m_entities;
 		Eve m_eventSystem;
 		bool m_isActive;
-		Game* m_game;
+		std::weak_ptr<Game> m_game;
 
-		Scene(Game* game) : m_game(game) {}
+		Scene(std::shared_ptr<Game> game) : m_game(game) {}
 
 	protected:
 		inline bool isActive() const { return m_isActive; }

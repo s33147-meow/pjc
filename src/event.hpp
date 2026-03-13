@@ -11,7 +11,7 @@ class Event {
 		inline long emitted() { return m_emmited; };
 
 	protected:
-		long m_emmited = 0;
+		mutable long m_emmited = 0;
 
 		friend Eve;
 };

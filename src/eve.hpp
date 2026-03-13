@@ -36,7 +36,7 @@ class Eve {
 
 		void invokeInternalEvent(const sf::Event& event);
 		void emit(const Event& event) const;
-		long getTick();
+		inline long tick() const { return this->m_tick; };
 
 		template <EventType EType, EventFunctionHandler<EType> EHandler>
 		Eve::HandlerPtr registerHandler(EHandler func, const std::weak_ptr<void>& obj = std::weak_ptr<void>()) const;
@@ -44,14 +44,25 @@ class Eve {
 		template <EventType EType, typename T, EventMethodHandler<EType, T> EHandler>
 		Eve::HandlerPtr registerHandler(EHandler func, const std::shared_ptr<T>& obj) const;
 
+		template <EventType EType, typename T, EventMethodHandler<EType, T> EHandler>
+		Eve::HandlerPtr registerHandler(EHandler func, const std::weak_ptr<T>& obj) const;
+
 		template <EventType H> void unregisterHandler(const Eve::HandlerPtr& handler) const;
 
 		void unregisterHandler(const Eve::HandlerPtr& handler);
 
 	private:
-		long m_tick;
+		void registerSubsystem(std::shared_ptr<Eve> other);
+		void unregisterSubsystem(std::shared_ptr<Eve> other);
+		void nextTick();
+
+		long m_tick = 0;
+		std::vector<std::weak_ptr<Eve>> m_subsystems;
+
 		mutable std::map<HandlerPtr, std::function<void(const Event&)>> m_handlerFunctions;
 		mutable std::map<TypeHash, std::set<HandlerPtr>> m_handlers;
+
+		friend class Game;
 };
 
 #include "eve.tpp"

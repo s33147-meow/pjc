@@ -33,6 +33,20 @@ Eve::HandlerPtr Eve::registerHandler(EHandler func, const std::shared_ptr<T>& ob
 	);
 }
 
+template <EventType EType, typename T, EventMethodHandler<EType, T> EHandler>
+Eve::HandlerPtr Eve::registerHandler(EHandler func, const std::weak_ptr<T>& obj) const {
+	auto weakObj = obj;
+
+	return Eve::registerHandler<EType>(
+		[weakObj, func](const EType& event) {
+			if (weakObj.expired())
+				throw std::runtime_error("A registered EventHandler was destroyed but not unregistered");
+			(*weakObj.lock().*func)(event);
+		},
+		std::weak_ptr<void>(obj)
+	);
+}
+
 template <EventType H> void Eve::unregisterHandler(const Eve::HandlerPtr& handler) const {
 	if (!this->m_handlerFunctions.contains(handler)) {
 		std::abort();
