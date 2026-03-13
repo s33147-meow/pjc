@@ -1,3 +1,5 @@
+#include "components/transformcomponent.hpp"
+#include "entity.hpp"
 #include "events/click.hpp"
 #include "events/close.hpp"
 #include "game.hpp"
@@ -45,4 +47,7 @@ int main(int, char**) {
 	}
 
 	game.getEventSystem().emit(ClickEvent());
+
+	auto entie = Entity();
+	entie.addComponents<TransformCompontent, Component>(TransformCompontent());
 }

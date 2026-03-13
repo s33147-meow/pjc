@@ -4,6 +4,10 @@
 #include <typeinfo>
 
 class Event;
+class Component;
+
+template <typename T>
+concept ComponentType = std::is_base_of<Component, T>::value;
 
 template <typename T>
 concept EventType = std::is_base_of<Event, T>::value;

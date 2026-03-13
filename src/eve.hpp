@@ -1,6 +1,6 @@
 #pragma once
+#include "concepts.hpp"
 #include "event.hpp"
-#include "event_type.hpp"
 #include <SFML/Window/Event.hpp>
 #include <format>
 #include <functional>
