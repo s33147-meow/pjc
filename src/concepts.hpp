@@ -10,6 +10,9 @@ class Component;
 typedef size_t TypeHash;
 
 template <typename T>
+concept GenericComponent = std::is_base_of<Component, T>::value;
+
+template <typename T>
 concept ComponentType = std::is_base_of<Component, T>::value && requires(T obj) {
 	{ obj.type() } -> std::convertible_to<TypeHash>;
 };

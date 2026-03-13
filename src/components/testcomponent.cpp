@@ -1,4 +1,5 @@
 #include "testcomponent.hpp"
+#include "../entity.hpp"
 #include "transformcomponent.hpp"
 #include <iostream>
 

@@ -1,7 +1,6 @@
 #pragma once
 
 #include "concepts.hpp"
-#include "entity.hpp"
 #include "memory"
 #include "typed.hpp"
 
