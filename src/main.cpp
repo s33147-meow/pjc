@@ -16,9 +16,9 @@ class Handler {
 			std::cout << this->name << " is born\n";
 		}
 
-		void handleClick(const ClickEvent& c) {
-			std::cout << this->name << " says " << this->index << "\n";
-		}
+		void handleClick(const ClickEvent& c) { std::cout << this->name << " says " << this->index << "\n"; }
+
+		void handleClose(const CloseEvent& c) { std::cout << this->name << " says " << this->index << "\n"; }
 
 		~Handler() {
 			std::cout << this->name << " dies\n";
@@ -31,16 +31,18 @@ int main(int, char**) {
 	game.initialize("PJC Game", {800, 600});
 
 	{
-		auto jacek = Handler("Jacek", 0); // jacek born
-		game.getEventSystem().registerHandler<ClickEvent>(&Handler::handleClick, jacek);
+		auto jacek = std::shared_ptr<Handler>(new Handler("Jacek", 0)); // jacek born
 
-		jacek.index++;
+		auto handle = game.getEventSystem().registerHandler<ClickEvent>([](const ClickEvent& event) {
+			static int i = 0;
+			std::cout << "Test click event" << i++ << "\n";
+		});
+		auto other = game.getEventSystem().registerHandler<ClickEvent>(&Handler::handleClick, jacek);
+
+		jacek->index++;
 		game.getEventSystem().emit(ClickEvent());
-
-		// jacek dies
+		game.getEventSystem().unregisterHandler<ClickEvent>(other);
 	}
 
-	game.getEventSystem().emit(ClickEvent()); // fucking afterlife.
-
-	game.getEventSystem().emit(ClickEvent()); // fucking afterlife.
+	game.getEventSystem().emit(ClickEvent());
 }

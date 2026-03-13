@@ -1,6 +1,6 @@
-#include <SFML/Graphics.hpp>
 #include "game.hpp"
 #include "eve.hpp"
+#include <SFML/Graphics.hpp>
 #include <iostream>
 
 void Game::initialize(const std::string& windowTitle, const sf::Vector2u& windowSize) {
@@ -9,7 +9,8 @@ void Game::initialize(const std::string& windowTitle, const sf::Vector2u& window
 }
 
 void Game::run() {
-	if (this->m_isRunning) throw std::runtime_error("Attempted to run the game twice.");
+	if (this->m_isRunning)
+		throw std::runtime_error("Attempted to run the game twice.");
 	this->m_isRunning = true;
 
 	while (this->m_isRunning) {
@@ -21,10 +22,6 @@ void Game::run() {
 	}
 }
 
-void Game::stop() {
-	this->m_isRunning = false;
-}
+void Game::stop() { this->m_isRunning = false; }
 
-Eve& Game::getEventSystem() {
-	return this->m_eventSystem;
-}
+const Eve& Game::getEventSystem() const { return this->m_eventSystem; }

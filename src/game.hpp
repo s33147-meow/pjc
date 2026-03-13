@@ -15,5 +15,5 @@ class Game {
 		void run();
 		void stop();
 
-		Eve& getEventSystem();
+		const Eve& getEventSystem() const;
 };

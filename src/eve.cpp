@@ -12,7 +12,7 @@ void Eve::invokeInternalEvent(const sf::Event& event) {
 	}
 }
 
-void Eve::emit(const Event& event) {
+void Eve::emit(const Event& event) const {
 	TypeHash hash = typeid(event).hash_code();
 	std::cout << "Emitting " << typeid(event).name() << "\n";
 	if (this->m_handlers.contains(hash)) {

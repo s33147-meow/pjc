@@ -1,7 +1,7 @@
 BasedOnStyle: LLVM
 AccessModifierOffset: 0
 AlignAfterOpenBracket: BlockIndent
-ColumnLimit: 100
+ColumnLimit: 120
 IndentAccessModifiers: true
 IndentCaseLabels: true
 IndentWidth: 4
