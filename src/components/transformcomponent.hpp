@@ -2,4 +2,7 @@
 
 #include "../component.hpp"
 
-class TransformCompontent : public Component {};
+class TransformComponent : public Component {
+	public:
+		int x, y;
+};

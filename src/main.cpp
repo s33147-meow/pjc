@@ -49,5 +49,5 @@ int main(int, char**) {
 	game.getEventSystem().emit(ClickEvent());
 
 	auto entie = Entity();
-	entie.addComponents<TransformCompontent, Component>(TransformCompontent());
+	entie.addComponents<TransformComponent, Component>(TransformComponent(), Component(), TransformComponent());
 }

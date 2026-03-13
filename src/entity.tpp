@@ -28,6 +28,12 @@ void Entity::addComponents(FType component, TCompArr... components) {
 		} else {
 			this->addComponents<TComp...>();
 		}
+	} else {
+		if constexpr (sizeof...(components) != 0) {
+			this->addComponents(components...);
+		} else {
+			// nothing
+		}
 	}
 }
 
