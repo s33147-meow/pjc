@@ -3,7 +3,7 @@
 #include "transformcomponent.hpp"
 #include <iostream>
 
-void TestComponent::start() { this->m_transform = entity()->getComponent<TransformComponent>(); }
+void TestComponent::initialize() { this->m_transform = entity()->getComponent<TransformComponent>(); }
 
 void TestComponent::changePosition(int i, int j) {
 	if (m_transform) {

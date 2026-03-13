@@ -20,10 +20,11 @@ template <ComponentType FType> ComponentRef<FType> Entity::addComponentInternal(
 	return ComponentRef<FType>(ptr);
 }
 
-template <ComponentType FType, ComponentType... TComp> std::shared_ptr<Entity> Entity::create(const std::string& name) {
+template <ComponentType FType, ComponentType... TComp>
+std::shared_ptr<Entity> Entity::create(const std::string& name, FType component, TComp... components) {
 	auto ent = Entity::create(name);
 	auto list = std::vector<ComponentRef<Component>>();
-	ent->addComponentsInternal<FType, TComp...>(list);
+	ent->addComponentsInternal<FType, TComp...>(list, component, components...);
 	for (auto c : list)
 		c->initialize();
 	return ent;
@@ -31,44 +32,26 @@ template <ComponentType FType, ComponentType... TComp> std::shared_ptr<Entity> E
 
 template <ComponentType FType, ComponentType... TComp>
 void Entity::addComponentsInternal(std::vector<ComponentRef<Component>>& list, FType component, TComp... components) {
-	list.push_back(ComponentRef<FType>::makeUntyped(this->addComponentInternal<FType>(component)));
-
-	if constexpr (sizeof...(TComp) != 0) {
-		this->addComponentsInternal<TComp...>(list, components...);
-	}
-}
-
-template <ComponentType FType, ComponentType... TComp> //
-void Entity::addComponents() {
-	auto list = std::vector<ComponentRef<Component>>();
-
-	list.push_back(ComponentRef<FType>::makeUntyped(this->addComponentInternal<FType>(FType())));
+	auto ref = ComponentRef<FType>::makeUntyped(this->addComponentInternal<FType>(component));
+	list.push_back(ref);
 
 	// based on:
 	// [How to find the length of a parameter
 	// pack?](https://stackoverflow.com/questions/2770474/how-to-find-the-length-of-a-parameter-pack)
 	if constexpr (sizeof...(TComp) != 0) {
-		this->addComponentsInternal<TComp...>(list);
+		this->addComponentsInternal<TComp...>(list, components...);
 	}
-
-	for (auto c : list)
-		c->initialize();
 }
 
 template <ComponentType FType, ComponentType... TComp>
 void Entity::addComponents(FType component, TComp... components) {
 	auto list = std::vector<ComponentRef<Component>>();
 
-	list.push_back(ComponentRef<FType>::makeUntyped(this->addComponentInternal<FType>(component)));
-	if constexpr (sizeof...(components) != 0) {
-		this->addComponentsInternal<TComp...>(list, components...);
-	}
+	this->addComponentsInternal<FType, TComp...>(list, component, components...);
 
 	for (auto c : list)
 		c->initialize();
 }
-
-template <ComponentType FType> void Entity::addComponent() { addComponent(FType()); }
 
 template <ComponentType FType> void Entity::addComponent(FType component) {
 	auto ptr = this->addComponentInternal<FType>(component);

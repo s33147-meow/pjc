@@ -9,6 +9,6 @@ class TestComponent : public Component, public Typed<TestComponent> {
 		ComponentRef<TransformComponent> m_transform;
 
 	public:
-		void start() override;
+		void initialize() override;
 		void changePosition(int i, int j);
 };

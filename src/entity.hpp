@@ -25,12 +25,11 @@ class Entity {
 	public:
 		inline std::string name() { return m_name; }
 		std::shared_ptr<Entity> static create(const std::string& name);
-		template <ComponentType FType, ComponentType... TComp>
-		static std::shared_ptr<Entity> create(const std::string& name);
 
-		template <ComponentType FType, ComponentType... TComp> void addComponents();
+		template <ComponentType FType, ComponentType... TComp>
+		static std::shared_ptr<Entity> create(const std::string& name, FType component, TComp... components);
+
 		template <ComponentType FType, ComponentType... TComp> void addComponents(FType component, TComp... components);
-		template <ComponentType FType> void addComponent();
 		template <ComponentType FType> void addComponent(FType component);
 
 		template <ComponentType FType> bool hasComponent();

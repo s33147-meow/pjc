@@ -49,11 +49,8 @@ int main(int, char**) {
 
 	game.getEventSystem().emit(ClickEvent());
 
-	auto entie = Entity::create("Testable");
-	auto myc = entie->getComponent<TestComponent>();
+	auto entie = Entity::create("Testable", TransformComponent(), TestComponent());
 
-	entie->addComponent<TransformComponent>();
+	auto myc = entie->getComponent<TestComponent>();
 	myc->changePosition(0, 0);
-	myc->start();
-	myc->changePosition(3, 4);
 }
