@@ -2,8 +2,7 @@
 
 #include "../component.hpp"
 
-class TransformComponent : public Component {
+class TransformComponent : public Component, public Typed<TransformComponent> {
 	public:
-		COMPONENT_TYPE(TransformComponent)
 		int x, y;
 };

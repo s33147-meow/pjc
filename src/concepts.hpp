@@ -1,4 +1,5 @@
 #pragma once
+#include <concepts>
 #include <cstddef>
 #include <type_traits>
 #include <typeinfo>
@@ -6,8 +7,12 @@
 class Event;
 class Component;
 
+typedef size_t TypeHash;
+
 template <typename T>
-concept ComponentType = std::is_base_of<Component, T>::value;
+concept ComponentType = std::is_base_of<Component, T>::value && requires(T obj) {
+	{ obj.type() } -> std::convertible_to<TypeHash>;
+};
 
 template <typename T>
 concept EventType = std::is_base_of<Event, T>::value;
@@ -21,5 +26,3 @@ template <typename EFunction, typename EType, typename EObj>
 concept EventMethodHandler = requires(EFunction t, const EType& event, EObj& obj) {
 	{ (obj.*t)(event) };
 };
-
-typedef size_t TypeHash;

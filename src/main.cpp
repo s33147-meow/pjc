@@ -50,7 +50,6 @@ int main(int, char**) {
 
 	auto entie = Entity();
 	entie.addComponents(TransformComponent());
-	entie.addComponents(Component());
 	if (auto transform = entie.getComponent<TransformComponent>()) {
 		transform->x;
 	}

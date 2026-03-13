@@ -24,9 +24,6 @@ class Eve {
 						return index > a.index;
 					return (size_t)owner.lock().get() - index > (size_t)a.owner.lock().get() - a.index;
 				}
-				// inline bool operator==(const HandlerPtr& a) const {
-				// 	return owner == a.owner && index == a.index;
-				// }
 
 			private:
 				inline HandlerPtr(std::weak_ptr<void> objPtr) {

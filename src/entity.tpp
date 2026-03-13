@@ -47,7 +47,6 @@ template <ComponentType FType> void Entity::addComponent(FType component) {
 
 template <ComponentType FType> bool Entity::hasComponent() { return this->m_components.contains(FType().type()); }
 
-#ifndef __INTELLISENSE__
 template <ComponentType FType> ComponentRef<FType> Entity::getComponent() {
 	if (this->hasComponent<FType>()) {
 		return ComponentRef<FType>(this->m_components[FType().type()]);
@@ -55,4 +54,3 @@ template <ComponentType FType> ComponentRef<FType> Entity::getComponent() {
 		return ComponentRef<FType>();
 	}
 }
-#endif
