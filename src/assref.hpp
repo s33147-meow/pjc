@@ -13,6 +13,10 @@ template <typename T> class AssRef {
 		/// @brief Access the entity
 		T* operator->() const;
 
+		T& operator*() const;
+
 		/// @brief Check if the entity reference is valid
 		operator bool() const;
 };
+
+#include "assref.tpp"

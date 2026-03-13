@@ -11,6 +11,8 @@ class Component {
 		std::weak_ptr<Entity> m_self;
 
 	protected:
+		std::weak_ptr<Component> m_component;
+
 		virtual void initialize();
 		virtual void start();
 		virtual void frame();

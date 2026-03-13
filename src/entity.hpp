@@ -3,7 +3,6 @@
 #include "component.hpp"
 #include "componentref.hpp"
 #include "concepts.hpp"
-#include "scene.hpp"
 #include <map>
 #include <memory>
 #include <optional>
@@ -11,6 +10,7 @@
 #include <vector>
 
 class Game;
+class Scene;
 
 class Entity {
 
@@ -23,7 +23,8 @@ class Entity {
 		std::weak_ptr<Scene> m_scene;
 
 		template <ComponentType FType, ComponentType... TComp>
-		static std::shared_ptr<Entity> create(const std::string& name, FType component, TComp... components);
+		static std::shared_ptr<Entity>
+		create(const std::string& name, std::weak_ptr<Scene> scene, FType component, TComp... components);
 
 		template <ComponentType FType> ComponentRef<FType> addComponentInternal(FType component);
 		template <ComponentType FType, ComponentType... TComp>
@@ -33,7 +34,7 @@ class Entity {
 		void frame();
 
 	public:
-		std::shared_ptr<Entity> static create(const std::string& name);
+		std::shared_ptr<Entity> static create(const std::string& name, std::weak_ptr<Scene> scene);
 
 		inline std::string name() { return m_name; }
 		/// @brief Ephemeral reference to the current game

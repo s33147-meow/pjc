@@ -5,12 +5,14 @@
 #include <ranges>
 
 EntityRef Scene::createEntity(const std::string& name) {
-	auto entie = Entity::create(name);
+	auto entie = Entity::create(name, m_self);
 	m_entities.push_back(entie);
 	return EntityRef(entie);
 }
 
 void Scene::draw(sf::RenderTarget& target) {
+	target.clear(sf::Color::Black);
+
 	auto drawables = std::vector<ComponentRef<DrawableComponent>>();
 
 	for (const auto& e : m_entities) {

@@ -1,6 +1,8 @@
-#include "entity.hpp"
+#pragma once
+
 #include <memory>
 #include <optional>
+class Entity;
 
 class EntityRef {
 	public:

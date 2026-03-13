@@ -2,7 +2,7 @@
 
 #include "entity.hpp"
 #include "eve.hpp"
-#include <SFML/Graphics.hpp> // todo: isolate this. scenes should probably have sub-classes for diefferent graphics backends or sth.
+#include <SFML/Graphics.hpp> // todo: isolate this. scenes should probably have sub-classes for different graphics backends or sth.
 #include <memory>
 #include <vector>
 
@@ -19,10 +19,6 @@ class Scene {
 	protected:
 		std::weak_ptr<Scene> m_self;
 		inline bool isActive() const { return m_isActive; }
-		inline const Eve& getEventSystem() const { return *m_eventSystem; }
-
-		EntityRef createEntity(const std::string& name);
-		template <ComponentType FType, ComponentType... TComp> EntityRef createEntity(const std::string& name);
 
 		virtual void create() = 0;
 		virtual void destroy() = 0;
@@ -30,6 +26,10 @@ class Scene {
 		virtual void draw(sf::RenderTarget& target);
 
 	public:
+		EntityRef createEntity(const std::string& name);
+		template <ComponentType FType, ComponentType... TComp>
+		EntityRef createEntity(const std::string& name, FType component, TComp... components);
+		inline const Eve& eve() const { return *m_eventSystem; }
 		Scene(std::weak_ptr<Game> game) : m_game(game), m_eventSystem(std::make_shared<Eve>()) {}
 		Game& game();
 

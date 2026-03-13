@@ -1,3 +1,4 @@
+#pragma once
 #include "drawablecomponent.hpp"
 #include <SFML/Graphics.hpp>
 #include <string>
@@ -9,7 +10,7 @@ class TextDrawableComponent : public DrawableComponent {
 	public:
 		std::string text;
 
-		TextDrawableComponent(const std::string& text, sf::Color color = sf::Color::Black)
+		TextDrawableComponent(const std::string& text = "", sf::Color color = sf::Color::Black)
 			: text(text), DrawableComponent(color) {}
 
 		void initialize() override;

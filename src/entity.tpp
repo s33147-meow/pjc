@@ -15,14 +15,16 @@ template <ComponentType FType> ComponentRef<FType> Entity::addComponentInternal(
 
 	auto ptr = std::make_shared<FType>(component);
 	m_components[FType::type()] = ptr;
+	ptr->m_component = std::weak_ptr<Component>(std::dynamic_pointer_cast<Component>(ptr));
 	ptr->m_self = m_self;
 
 	return ComponentRef<FType>(ptr);
 }
 
 template <ComponentType FType, ComponentType... TComp>
-std::shared_ptr<Entity> Entity::create(const std::string& name, FType component, TComp... components) {
-	auto ent = Entity::create(name);
+std::shared_ptr<Entity>
+Entity::create(const std::string& name, std::weak_ptr<Scene> scene, FType component, TComp... components) {
+	auto ent = Entity::create(name, scene);
 	auto list = std::vector<ComponentRef<Component>>();
 	ent->addComponentsInternal<FType, TComp...>(list, component, components...);
 	for (auto c : list)

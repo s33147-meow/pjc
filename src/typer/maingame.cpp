@@ -6,10 +6,20 @@
 #include "../events/tick.hpp"
 #include "../game.hpp"
 #include "menu.hpp"
+#include "wordcomponent.hpp"
+#include "worddoneevent.hpp"
 
 void MainGameScene::create() {
-	auto entity = createEntity("Test");
+	eve().registerHandler<WordDoneEvent>(
+		[self = this->m_self](const WordDoneEvent& event) {
+			std::cout << "DONE \n";
+			self.lock().get()->createEntity(
+				"Test", TextDrawableComponent("", sf::Color::Red), WordComponent("testowe")
+			);
+		},
+		m_self
+	);
 
-	entity->addComponent(TextDrawableComponent("Test drawable text"));
+	auto entity = createEntity("Test", TextDrawableComponent("", sf::Color::Red), WordComponent("slowo"));
 }
 void MainGameScene::destroy() {}

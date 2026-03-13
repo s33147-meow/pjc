@@ -1,6 +1,8 @@
 #include "eve.hpp"
 #include "events/click.hpp"
 #include "events/close.hpp"
+#include "events/keydown.hpp"
+#include "events/keyup.hpp"
 #include "events/tick.hpp"
 
 #include <functional>
@@ -13,6 +15,10 @@ void Eve::invokeInternalEvent(const sf::Event& event) {
 		emit(CloseEvent(CloseEvent::CloseReason::External));
 	} else if (event.is<sf::Event::MouseButtonPressed>()) {
 		emit(ClickEvent(event.getIf<sf::Event::MouseButtonPressed>()->position));
+	} else if (event.is<sf::Event::KeyPressed>()) {
+		emit(KeyDownEvent(event.getIf<sf::Event::KeyPressed>()->code));
+	} else if (event.is<sf::Event::KeyReleased>()) {
+		emit(KeyUpEvent(event.getIf<sf::Event::KeyReleased>()->code));
 	}
 }
 

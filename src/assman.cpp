@@ -1,4 +1,5 @@
 #include "assman.hpp"
+#include <iostream>
 
 AssRef<sf::Font> AssMan::getFont(const std::string& name) {
 	if (m_fonts.contains(name)) {
@@ -7,6 +8,7 @@ AssRef<sf::Font> AssMan::getFont(const std::string& name) {
 		auto path = getAssetPath(name, "ttf");
 		sf::Font font;
 		if (!font.openFromFile(path)) {
+			std::cout << "Failed to load texture: " << path << " \n";
 			return AssRef<sf::Font>();
 		}
 
@@ -22,6 +24,7 @@ AssRef<sf::Texture> AssMan::getTexture(const std::string& name) {
 		auto path = getAssetPath(name, "ttf");
 		sf::Texture tex;
 		if (!tex.loadFromFile(path)) {
+			std::cout << "Failed to load texture: " << path << " \n";
 			return AssRef<sf::Texture>();
 		}
 
@@ -38,8 +41,9 @@ std::filesystem::path AssMan::getAssetPath(const std::string& name, const std::s
 	} else {
 		path = std::filesystem::absolute(".");
 	}
-
+	path += "/";
 	path += std::filesystem::path(type);
+	path += "/";
 	path += std::filesystem::path(name);
 	path = path.replace_extension(type);
 

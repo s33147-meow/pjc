@@ -1,4 +1,5 @@
 #include "game.hpp"
+#include "assman.hpp"
 #include "eve.hpp"
 #include "events/close.hpp"
 #include "scene.hpp"
@@ -24,6 +25,7 @@ void Game::initialize(const std::string& windowTitle, const sf::Vector2u& window
 	m_gameWindow = sf::RenderWindow(sf::VideoMode(windowSize), windowTitle, sf::Style::Titlebar);
 	m_eventSystem = Eve();
 	m_internalEventSystem = std::make_shared<Eve>();
+	m_assMan = std::make_shared<AssMan>();
 
 	m_internalEventSystem->registerHandler<CloseEvent>(&Game::defaultCloseHandler, m_self);
 	registerDefaultHandlers();
@@ -39,6 +41,7 @@ void Game::run() {
 			m_eventSystem.invokeInternalEvent(*event);
 		}
 
+		m_currentScene->frame();
 		m_currentScene->draw(m_gameWindow);
 		m_gameWindow.display();
 		m_eventSystem.nextTick();
