@@ -4,6 +4,7 @@
 #include "component.hpp"
 #include <map>
 #include <memory>
+#include <optional>
 #include <typeinfo>
 
 class Entity {
@@ -11,14 +12,21 @@ class Entity {
 	private:
 		std::string m_name;
 		std::map<TypeHash, std::shared_ptr<Component>> m_components;
+		std::weak_ptr<Entity> m_self;
 
 	public:
+		inline std::string name() { return m_name; }
 		template <ComponentType... TComp> static void create(const std::string& name);
+
 		template <ComponentType FType, ComponentType... TComp> void addComponents();
-		template <ComponentType FType, ComponentType... TComp, ComponentType... TCompArr>
-		void addComponents(FType component, TCompArr... components);
+		template <ComponentType FType, ComponentType... TComp> void addComponents(FType component, TComp... components);
 		template <ComponentType FType> void addComponent();
 		template <ComponentType FType> void addComponent(FType component);
+
+		template <ComponentType FType> bool hasComponent();
+
+		template <ComponentType FType> std::optional<std::shared_ptr<FType>> getComponent();
+		template <ComponentType FType> std::optional<std::weak_ptr<FType>> getComponentWeak();
 };
 
 #include "entity.tpp"
