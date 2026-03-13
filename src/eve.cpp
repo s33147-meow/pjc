@@ -1,6 +1,7 @@
 #include "eve.hpp"
 #include "events/close.hpp"
 
+#include <functional>
 #include <iostream>
 
 void Eve::invokeInternalEvent(const sf::Event& event) {
@@ -9,11 +10,6 @@ void Eve::invokeInternalEvent(const sf::Event& event) {
 	}
 }
 
-void Eve::emit(Event event) {
-	event.m_emmited = this->getTick();
-}
+void Eve::emit(Event event) { event.m_emmited = this->getTick(); }
 
-long Eve::getTick() {
-	return this->m_tick;
-}
-
+long Eve::getTick() { return this->m_tick; }
