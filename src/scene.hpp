@@ -26,6 +26,7 @@ class Scene {
 
 		virtual void create() = 0;
 		virtual void destroy() = 0;
+		virtual void frame();
 		virtual void draw(sf::RenderTarget& target);
 
 	public:

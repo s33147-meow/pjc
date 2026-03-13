@@ -14,3 +14,9 @@ std::shared_ptr<Entity> Entity::create(const std::string& name) {
 	var->m_name = name;
 	return var;
 }
+
+void Entity::frame() {
+	for (auto& component : m_components) {
+		component.second->frame();
+	}
+}

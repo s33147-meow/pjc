@@ -12,7 +12,7 @@ void Eve::invokeInternalEvent(const sf::Event& event) {
 	if (event.is<sf::Event::Closed>()) {
 		emit(CloseEvent(CloseEvent::CloseReason::External));
 	} else if (event.is<sf::Event::MouseButtonPressed>()) {
-		emit(ClickEvent());
+		emit(ClickEvent(event.getIf<sf::Event::MouseButtonPressed>()->position));
 	}
 }
 

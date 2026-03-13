@@ -11,4 +11,7 @@ class MainGameScene : public Scene {
 		void create() override;
 		void destroy() override;
 		friend Game;
+
+	private:
+		int colorbit;
 };

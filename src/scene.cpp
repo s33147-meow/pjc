@@ -34,4 +34,10 @@ Game& Scene::game() {
 	return *m_game.lock();
 }
 
+void Scene::frame() {
+	for (auto& entie : m_entities) {
+		entie->frame();
+	}
+}
+
 Scene::~Scene() {}
