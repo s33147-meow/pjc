@@ -1,0 +1,55 @@
+You're a robot sent to a planet called INSERT_NAME. Your sole goal is to exploit as much resources from said planet as possible. However, the planet is not uninhibited and the creatures living there will try and take down the space elevator.
+Resoureces are transmitted to a mothership via a space elevator. 
+
+- tile based map
+	- four layers; 
+		- wall layer 
+		- floor layer
+		- ground layer
+		- resource layer
+	- handmade?? planet map
+- resources in the ground
+	- resource types
+		- iron
+			- low price
+			- decent for building defences
+			- purity: 0 - ore; 1 - BASE
+ 		- cobalt
+			- TODO
+		- gold
+			- moderate price
+			- purity: 0 - ore; 1 - 10K; 2 - 22 K
+		- platinum
+			- high price
+			- good building meterial
+			- purity: TODO
+		- coal
+			- low price
+			- used for power production
+		- INSERT_ROCK
+			- TODO
+	- resource purity levels
+		- resources in the ground usually start with purity of 0 (ore form)
+		- resources might have diffeent names based on their purity level
+- energy
+	One might consider it a resource, although it is treated specially.
+	- The players life == energy
+		The robot has a battery that charges near "Small Poles"
+	- Energy is transmitted via poles. Machines consume energy (Power, Watts) depending on their throughput and other conditions. Charging the player also requires energy.
+	- Power can be produced by machines burning certain resources
+		- TODO: research what 
+	- power gets transmitted by buldings "Power Poles"
+- buldings
+	- buildings can be placed by the player. They can either be bought from the space elevator for INSERT CURRENCY
+	- a building can either occupy the wall or the floor layer
+	- eich building has a health 
+	- defences (crafted)
+		- walls (iron, INSERT_ROCK, platinum)
+		- floors -||-
+		- door -||- 
+	- machines (bought)
+		- Miner - produces resources depending on what resources it is placed on
+		- Power Pole - transmits power to nearby poles (forming a grid)
+		- Burner - produces power from coal
+		- Ground pipeline - transmits items
+		- Floor pipeline - -||- 
