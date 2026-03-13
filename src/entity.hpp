@@ -3,13 +3,14 @@
 #include "component.hpp"
 #include "componentref.hpp"
 #include "concepts.hpp"
+#include "scene.hpp"
 #include <map>
 #include <memory>
 #include <optional>
 #include <typeinfo>
 #include <vector>
 
-class Scene;
+class Game;
 
 class Entity {
 
@@ -26,8 +27,11 @@ class Entity {
 		void addComponentsInternal(std::vector<ComponentRef<Component>>& list, FType component, TComp... components);
 
 	public:
-		inline std::string name() { return m_name; }
 		std::shared_ptr<Entity> static create(const std::string& name);
+
+		inline std::string name() { return m_name; }
+		Game& game();
+		Scene& scene();
 
 		template <ComponentType FType, ComponentType... TComp>
 		static std::shared_ptr<Entity> create(const std::string& name, FType component, TComp... components);

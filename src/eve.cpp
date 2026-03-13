@@ -1,4 +1,5 @@
 #include "eve.hpp"
+#include "events/click.hpp"
 #include "events/close.hpp"
 #include "events/tick.hpp"
 
@@ -10,6 +11,8 @@ uint16_t Eve::HandlerPtr::m_total = 0;
 void Eve::invokeInternalEvent(const sf::Event& event) {
 	if (event.is<sf::Event::Closed>()) {
 		emit(CloseEvent(CloseEvent::CloseReason::External));
+	} else if (event.is<sf::Event::MouseButtonPressed>()) {
+		emit(ClickEvent());
 	}
 }
 

@@ -2,22 +2,41 @@
 
 #include "entity.hpp"
 #include "eve.hpp"
+#include <SFML/Graphics.hpp> // todo: isolate this. scenes should probably have sub-classes for diefferent graphics backends or sth.
 #include <memory>
 #include <vector>
 
 class Game;
+class EntityRef;
 
 class Scene {
 	private:
 		std::vector<std::shared_ptr<Entity>> m_entities;
-		Eve m_eventSystem;
-		bool m_isActive;
-		std::weak_ptr<Game> m_game;
+		std::shared_ptr<Eve> m_eventSystem;
 
-		Scene(std::shared_ptr<Game> game) : m_game(game) {}
+		bool m_isActive;
+
+		std::weak_ptr<Game> m_game;
+		std::weak_ptr<Scene> m_self;
 
 	protected:
 		inline bool isActive() const { return m_isActive; }
-		inline const Eve& getEventSystem() const { return m_eventSystem; }
+		inline const Eve& getEventSystem() const { return *m_eventSystem; }
+
+		EntityRef createEntity(const std::string& name);
+		template <ComponentType FType, ComponentType... TComp> EntityRef createEntity(const std::string& name);
+
 		virtual void create() = 0;
+		virtual void destroy() = 0;
+		virtual void draw(sf::RenderTarget& target);
+
+	public:
+		Scene(std::weak_ptr<Game> game) : m_game(game), m_eventSystem(std::make_shared<Eve>()) {}
+		Game& game();
+
+		virtual ~Scene();
+
+		friend Game;
 };
+
+#include "scene.tpp"

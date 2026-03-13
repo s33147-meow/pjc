@@ -24,7 +24,7 @@ FetchContent_Declare(
 FetchContent_MakeAvailable(SFML)
 
 
-file(GLOB_RECURSE GAME_SOURCES src/*.cpp)
+file(GLOB_RECURSE GAME_SOURCES src/**.cpp)
 add_executable(pjcproj ${GAME_SOURCES})
 
 target_compile_features(pjcproj PRIVATE cxx_std_17)

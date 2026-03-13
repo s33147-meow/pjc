@@ -1,6 +1,7 @@
 #include "game.hpp"
 #include "eve.hpp"
 #include "events/close.hpp"
+#include "scene.hpp"
 #include <SFML/Graphics.hpp>
 #include <iostream>
 
@@ -38,8 +39,8 @@ void Game::run() {
 			m_eventSystem.invokeInternalEvent(*event);
 		}
 
+		m_currentScene->draw(m_gameWindow);
 		m_gameWindow.display();
-
 		m_eventSystem.nextTick();
 	}
 }

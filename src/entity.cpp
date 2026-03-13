@@ -1,5 +1,13 @@
 #include "entity.hpp"
 
+Game& Entity::game() { return scene().game(); }
+
+Scene& Entity::scene() {
+	if (m_scene.expired())
+		throw std::runtime_error("The Entity is not bound to a Scene!");
+	return *m_scene.lock();
+}
+
 std::shared_ptr<Entity> Entity::create(const std::string& name) {
 	auto var = std::make_shared<Entity>();
 	var->m_self = var;
