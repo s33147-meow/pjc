@@ -16,7 +16,7 @@ class Component {
 		virtual void frame();
 
 	public:
-		inline Entity* entity() { return m_self.lock().get(); }
+		Entity& entity();
 		virtual ~Component();
 		friend Entity;
 };

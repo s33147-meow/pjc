@@ -4,7 +4,7 @@
 
 class TextDrawableComponent : public DrawableComponent {
 	private:
-		std::unique_ptr<sf::Text> m_label;
+		std::shared_ptr<sf::Text> m_label; // components require to be copiable - this is a dumb limitation
 
 	public:
 		std::string text;
@@ -12,5 +12,6 @@ class TextDrawableComponent : public DrawableComponent {
 		TextDrawableComponent(const std::string& text, sf::Color color = sf::Color::Black)
 			: text(text), DrawableComponent(color) {}
 
-		virtual void draw(sf::RenderTarget& target);
+		void initialize() override;
+		virtual void draw(sf::RenderTarget& target) override;
 };

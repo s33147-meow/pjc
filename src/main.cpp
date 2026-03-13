@@ -1,4 +1,3 @@
-#include "components/testcomponent.hpp"
 #include "components/transformcomponent.hpp"
 #include "entity.hpp"
 #include "events/click.hpp"
